@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f6f3" />
+  <title>Daily Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Daily Task Home"><span class="brand-mark"></span><span>Daily Tasks</span></a>
+      <div class="topbar-right"><span class="live-dot" aria-hidden="true"></span><span id="today-label">Your day, in focus</span></div>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow"><span class="sun">✳</span> YOUR PERSONAL WORKSPACE</div>
+      <h1>A little more <em>in focus.</em></h1>
+      <p>Make room for the work that matters. One task at a time.</p>
+    </section>
+
+    <section class="overview" aria-label="Task overview">
+      <article class="stat-card"><div class="stat-head"><span>TO DO</span><span class="stat-icon peach">↗</span></div><div id="todo-count" class="stat-number">0</div><div class="stat-foot">ready when you are</div></article>
+      <article class="stat-card"><div class="stat-head"><span>IN PROGRESS</span><span class="stat-icon lilac">◷</span></div><div id="active-count" class="stat-number">0</div><div class="stat-foot">keep the momentum</div></article>
+      <article class="stat-card"><div class="stat-head"><span>COMPLETED</span><span class="stat-icon mint">✓</span></div><div id="done-count" class="stat-number">0</div><div class="stat-foot"><span id="progress-label">0% of your list</span><div class="progress-track"><div id="progress-bar"></div></div></div></article>
+    </section>
+
+    <section class="task-panel" aria-labelledby="tasks-heading">
+      <div class="panel-heading"><div><div class="eyebrow small">THE PLAN</div><h2 id="tasks-heading">Your tasks<span id="visible-count" class="count-pill">0</span></h2></div><button id="add-toggle" class="primary-button" type="button"><span>＋</span> Add a task</button></div>
+      <form id="task-form" class="task-form" hidden>
+        <label class="sr-only" for="task-title">Task name</label><input id="task-title" name="title" maxlength="100" placeholder="What needs your attention?" required />
+        <label class="sr-only" for="task-priority">Priority</label><select id="task-priority" name="priority"><option value="medium">Medium priority</option><option value="high">High priority</option><option value="low">Low priority</option></select>
+        <button class="primary-button save-button" type="submit">Add task</button><button class="icon-button cancel-button" id="cancel-add" type="button" aria-label="Cancel">×</button>
+      </form>
+      <div class="toolbar"><div id="filters" class="filters" role="group" aria-label="Filter tasks"><button class="filter active" data-filter="all" type="button">All <span id="all-filter-count">0</span></button><button class="filter" data-filter="todo" type="button">To do</button><button class="filter" data-filter="active" type="button">In progress</button><button class="filter" data-filter="done" type="button">Completed</button></div><label class="sort-label" for="sort-select">Sort by <select id="sort-select"><option value="priority">Priority</option><option value="newest">Newest</option><option value="oldest">Oldest</option></select></label></div>
+      <div id="task-list" class="task-list" aria-live="polite"></div>
+      <div id="empty-state" class="empty-state" hidden><div class="empty-icon">✳</div><h3 id="empty-title">A fresh start.</h3><p id="empty-message">Add your first task and give your day a little direction.</p><button id="empty-add" class="text-button" type="button">＋ Create a task</button></div>
+      <footer class="panel-footer"><span id="footer-copy">A clear list makes space for good work.</span><button id="clear-completed" class="clear-button" type="button" hidden>Clear completed</button></footer>
+    </section>
+    <footer class="page-footer"><span>Made for intentional days.</span><span</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
